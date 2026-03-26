@@ -1,0 +1,101 @@
+/* -----------------------------------------------------------------
+   AgriGrow - index.css
+   ----------------------------------------------------------------- */
+
+/* 1. Import Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. Add Base Styles & Custom Properties */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    /* Subtle dot grid pattern */
+    background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: #fff; 
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #22c55e; 
+    border-radius: 6px;
+  }
+}
+
+/* 3. Add Custom Utility Classes */
+@layer utilities {
+  /* Gradient text class */
+  .text-gradient {
+    background: linear-gradient(to right, #22c55e, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Dashboard Cards */
+  .dashboard-card {
+    @apply bg-white/70 border border-black/10 rounded-2xl p-6 backdrop-blur-lg z-10;
+    @apply shadow-lg shadow-black/5;
+    transition: all 300ms ease-in-out;
+  }
+  .dashboard-card:hover {
+    @apply shadow-xl shadow-black/10;
+    transform: translateY(-4px);
+  }
+  
+  /* Main Advisory Card */
+  .advisory-card {
+    background: linear-gradient(135deg, #10b981, #059669);
+    @apply shadow-xl shadow-emerald-500/20;
+  }
+  .advisory-card:hover {
+    @apply shadow-2xl shadow-emerald-500/30;
+  }
+
+  /* Crop Container */
+  .crop-suggestion-card {
+    @apply bg-white/60;
+  }
+
+  /* Feature Card */
+  .feature-card {
+    @apply relative bg-white/60 border border-black/10 rounded-xl p-6 backdrop-blur-sm z-10;
+    transition: all 300ms ease-in-out;
+  }
+  .feature-card:hover {
+    @apply shadow-lg bg-white;
+    transform: translateY(-4px);
+  }
+
+  /* Logo Ticker */
+  .logo-ticker-container {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  }
+  .logo-ticker-track {
+    display: flex;
+    width: fit-content;
+    animation: scroll 30s linear infinite;
+  }
+  .logo-ticker-track:hover {
+    animation-play-state: paused;
+  }
+  .logo-ticker-item {
+    flex-shrink: 0;
+    width: auto;
+    @apply px-10 text-xl font-medium text-neutral-500 opacity-70;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
